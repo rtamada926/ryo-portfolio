@@ -262,7 +262,7 @@ dialog .tags{margin:8px 0 20px}
 .crow:hover{background:rgba(244,251,250,.15);transform:translateX(6px)}
 .crow span{font-size:.85rem;color:#9FC4C2}
 .crow strong{font-family:var(--display);font-weight:600;font-size:1.1rem;overflow-wrap:anywhere}
-.crow i{font-style:normal;font-family:var(--display);color:#9FC4C2}
+.crow i{font-style:normal;font-family:var(--display);color:#9FC4C2;display:inline-flex;align-items:center}
 .crow:focus-visible{outline-color:#D9F1EF}
 .note{min-height:1.6em;margin:14px 4px 0;color:var(--muted);font-size:.95rem}
 @media (max-width:820px){.skills{grid-template-columns:1fr}.sg,.sg:nth-child(n+4){grid-column:auto}.reach{grid-template-columns:1fr}.crow{grid-template-columns:72px 1fr auto}.portrait{aspect-ratio:16/9;max-height:220px}}
@@ -363,7 +363,7 @@ dialog.brand[open]{animation:reveal .65s cubic-bezier(.2,.8,.2,1)}
 #p-contact .crow strong{white-space:nowrap;overflow-wrap:normal;font-size:clamp(.95rem,1.5vw,1.1rem)}
 #p-contact .reach h2{font-size:clamp(1.9rem,3.5vw,3rem);line-height:1.08}
 @media (max-width:820px){#p-contact .reach{grid-template-columns:minmax(0,1fr)}.reach>*{min-width:0}}
-@media (max-width:560px){#p-contact .crow{grid-template-columns:1fr auto;row-gap:4px}#p-contact .crow span{grid-column:1/-1}#p-contact .crow strong{font-size:1rem}.avail span{font-size:.8rem;padding:6px 10px;gap:7px}.avail{gap:10px}}
+@media (max-width:560px){#p-contact .crow{grid-template-columns:1fr auto;row-gap:4px}#p-contact .crow span{grid-column:1/-1}#p-contact .crow strong{font-size:1rem}.avail span.at{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:1px;align-items:center;font-size:.85rem;padding:9px 16px 9px 14px;border-radius:22px}.avail .at .dot{grid-row:1/3}.avail .lo{grid-column:2;color:#9FC4C2;font-weight:500}.avail .lo::before{display:none}.avail{gap:12px}}
 .cinfo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .ci{padding:clamp(22px,3vw,34px);border-radius:24px;border:1px solid rgba(31,77,90,.18);background:rgba(94,163,163,.08)}
 .ci h3{font-family:var(--display);font-size:1.25rem;font-weight:700;margin:0 0 12px}
@@ -381,6 +381,7 @@ dialog.brand[open]{animation:reveal .65s cubic-bezier(.2,.8,.2,1)}
 .avail{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .avail img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid rgba(217,241,239,.5)}
 .avail span{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:99px;background:rgba(244,251,250,.1);border:1px solid rgba(217,241,239,.25);font-family:var(--display);font-weight:600;font-size:.9rem;color:#F4FBFA}
+.avail .at b{font-weight:inherit}.avail .lo::before{content:"·";margin:0 9px}
 .avail .dot{width:9px;height:9px;border-radius:50%;background:#5EE2A0;box-shadow:0 0 0 4px rgba(94,226,160,.22)}
 .homecta .rr{flex-direction:column;align-items:flex-start;gap:20px}
 .qlinks{display:flex;flex-wrap:wrap;gap:10px}
@@ -431,6 +432,7 @@ dialog.brand[open]{animation:reveal .65s cubic-bezier(.2,.8,.2,1)}
   .arch{order:-1;max-width:300px;justify-self:start;margin-left:6px}
   .arch .chip{left:auto;right:-8%}
   .hero .htext{margin-right:0}
+  .hero h1{font-size:clamp(2.9rem,calc((100vw - 48px)/4.7),6rem)}
   .hero .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;text-align:left;align-items:start;margin:8px 0 0}
   .hero .hskills{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px}
 }
@@ -446,6 +448,26 @@ dialog.brand[open]{animation:reveal .65s cubic-bezier(.2,.8,.2,1)}
   .toggle{width:36px;height:36px}
 }
 @media (max-width:560px){.logo span{display:none}}
+
+/* mobile menu: hamburger opens a dropdown */
+.tm,.burger{display:none}
+@media (max-width:700px){
+  .pill{overflow:visible;margin-left:auto;margin-right:auto}
+  .pill .prog{left:16px;width:calc(100% - 32px);border-radius:3px}
+  .pill{justify-content:flex-start}
+  .logo{margin-right:auto}
+  .tm{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0;flex:none}
+  .burger{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:38px;height:38px;flex:none;border:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);cursor:pointer}
+  .burger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+  .pill.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .pill.open .burger span:nth-child(2){opacity:0}
+  .pill.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .pill .links{position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:8px;border-radius:26px;background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:0 18px 40px rgba(15,31,43,.22);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top center;transition:opacity .2s,transform .2s,visibility 0s .2s}
+  .pill.open .links{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+  .pill .links a{padding:14px 18px;font-size:1.05rem}
+  .pill .links .toggle{display:none}
+}
+@media (max-width:560px){.logo span{display:inline}}
 @media (max-width:440px){
   .pill{gap:6px;padding:6px 6px 6px 14px}
   .logo svg{height:30px;width:auto}
@@ -654,6 +676,13 @@ dialog.me .swrap .h3s{margin-top:34px}
 .hc2b:hover,.hc2b:focus-visible{box-shadow:0 0 0 4px rgba(217,241,239,.25),0 0 30px 8px rgba(94,163,163,.75)}
 .jpf:hover,.gjump:hover{box-shadow:0 0 0 3px rgba(94,163,163,.25),0 0 20px 4px rgba(94,163,163,.5)}
 .crow:hover{box-shadow:0 0 22px 2px rgba(94,163,163,.45)}
+/* phones: smaller portrait so the name and role show on the first screen */
+@media (max-width:700px){
+  .hero{padding-top:94px;padding-bottom:40px}
+  .hero .hgrid{gap:12px}
+  .arch{max-width:206px;padding-top:20%}
+  .hero .hi{margin-bottom:8px}
+}
 </style>
 </head>
 <body>
@@ -661,12 +690,14 @@ dialog.me .swrap .h3s{margin-top:34px}
 
 <nav class="bar"><div class="pill">
   <a class="logo" href="#home" aria-label="Ryo Tamada, home">
-    <svg viewBox="4 20 220 138" aria-hidden="true"><use href="#rtmark"/></svg>
+    <svg viewBox="0 0 220 138" aria-hidden="true"><use href="#rtmark"/></svg>
     <span>Ryo Tamada</span></a>
-  <div class="links">
+  <div class="links" id="menu">
     <a href="#home" data-s="home">Home</a><a href="#about" data-s="about">About</a><a href="#work" data-s="work">Work</a><a href="#contact" data-s="contact">Contact</a>
     <button class="toggle" id="theme" aria-label="Switch light or dark theme">◐</button>
   </div>
+  <button class="toggle tm" id="theme2" aria-label="Switch light or dark theme">◐</button>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   <div class="prog" id="prog"></div>
 </div></nav>
 
@@ -777,14 +808,14 @@ dialog.me .swrap .h3s{margin-top:34px}
 <section id="contact" style="padding-top:0"><div class="wrap">
   <div class="reach">
     <div class="rl">
-      <div class="avail"><img src="promo/about/headshot.jpg" alt="Ryo Tamada" width="56" height="56"><span><i class="dot" aria-hidden="true"></i>Open to new roles · Los Angeles</span></div>
+      <div class="avail"><img src="promo/about/headshot.jpg" alt="Ryo Tamada" width="56" height="56"><span class="at"><i class="dot" aria-hidden="true"></i><b>Open to new roles</b><b class="lo">Los Angeles</b></span></div>
       <h2>Let’s build something together.</h2>
       <p>Hiring for a product design, UX/UI, or brand marketing role, or have a project in mind? Send me a note. I’m happy to walk you through my work.</p>
     </div>
     <div class="rr">
       <button class="crow" id="copy"><span>Email</span><strong>rtamada926@gmail.com</strong><i>Copy</i></button>
-      <a class="crow" href="https://www.linkedin.com/in/rtamada-0926/" target="_blank" rel="noopener"><span>LinkedIn</span><strong>rtamada-0926</strong><i>↗</i></a>
-      <button class="crow" data-resume><span>Resume</span><strong>Download PDF</strong><i>↓</i></button>
+      <a class="crow" href="https://www.linkedin.com/in/rtamada-0926/" target="_blank" rel="noopener"><span>LinkedIn</span><strong>rtamada-0926</strong><i aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg></i></a>
+      <button class="crow" data-resume><span>Resume</span><strong>Download PDF</strong><i aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v8M4.5 8l3.5 3.5L11.5 8M3.5 13h9"/></svg></i></button>
     </div>
   </div>
   <div class="cinfo">
@@ -796,7 +827,7 @@ dialog.me .swrap .h3s{margin-top:34px}
 </div></section>
 </main>
 
-<div class="wrap"><footer><span class="fmark"><svg viewBox="4 20 220 138" aria-hidden="true"><use href="#rtmark"/></svg>© 2026 Ryo Tamada · Los Angeles, CA</span></footer></div>
+<div class="wrap"><footer><span class="fmark"><svg viewBox="0 0 220 138" aria-hidden="true"><use href="#rtmark"/></svg>© 2026 Ryo Tamada · Los Angeles, CA</span></footer></div>
 
 <dialog id="me" class="pop me" aria-labelledby="mt">
   <button class="x" id="mclose" aria-label="Close">&times;</button>
@@ -1151,6 +1182,15 @@ const hostOf=t=>t.closest&&t.closest(".card,.wgrid button");
 const show=(h,n)=>ssgShow([...h.querySelectorAll(".aimg.alt")],n,h._st||(h._st={}));
 function stop(h){clearInterval(tm);tm=null;if(h)show(h,-1)}
 function start(h){const a=h.querySelectorAll(".aimg.alt");if(!a.length)return;idx=1;show(h,idx);tm=setInterval(()=>{idx=(idx+1)%a.length;show(h,idx)},3400)}
+if(matchMedia("(hover:none)").matches){
+  /* touch screens: the images cycle on their own while the tile is on screen */
+  const io=new IntersectionObserver(es=>es.forEach(en=>{const c=en.target;
+    if(en.isIntersecting){if(c._tm)return;const a=()=>c.querySelectorAll(".aimg.alt");if(!a().length)return;let i=1;show(c,i);c._tm=setInterval(()=>{i=(i+1)%a().length;show(c,i)},3400)}
+    else{clearInterval(c._tm);c._tm=null;show(c,-1)}}),{threshold:.5});
+  const kick=()=>document.querySelectorAll(".card,.wgrid button").forEach(c=>{if(!c._io2&&c.querySelector(".aimg.alt")){c._io2=1;io.observe(c)}});
+  kick();new MutationObserver(kick).observe(document.body,{childList:true,subtree:true});
+  return;
+}
 document.addEventListener("mouseover",e=>{const h=hostOf(e.target)||null;if(h===cur)return;stop(cur);cur=h;if(h)start(h)});
 document.addEventListener("mouseout",e=>{if(!e.relatedTarget&&cur){stop(cur);cur=null}});
 })();
@@ -1179,6 +1219,15 @@ let cur=null;
 const hostV=e=>{const c=e.target.closest&&e.target.closest(".card,.wcard");return c?c.querySelector(".avid"):null};
 const on=v=>{v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{})};
 const off=v=>{v.pause();try{v.currentTime=0}catch(x){}};
+if(matchMedia("(hover:none)").matches){
+  /* touch screens have no hover, so each tile's video plays on its own while it is on screen */
+  const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target.querySelector(".avid");if(!v)return;if(en.isIntersecting)on(v);else v.pause()}),{threshold:.5});
+  const kick=r=>(r.querySelectorAll?r:document).querySelectorAll(".card,.wcard").forEach(c=>{if(!c._io&&c.querySelector(".avid")){c._io=1;io.observe(c)}});
+  kick(document);
+  new MutationObserver(()=>kick(document)).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)document.querySelectorAll(".card .avid,.wcard .avid").forEach(v=>v.pause())});
+  return;
+}
 document.addEventListener("mouseover",e=>{const v=hostV(e);if(v===cur)return;if(cur)off(cur);cur=v;if(v)on(v)});
 document.addEventListener("mouseout",e=>{if(!e.relatedTarget&&cur){off(cur);cur=null}});
 document.addEventListener("focusin",e=>{const v=hostV(e);if(v){if(cur&&cur!==v)off(cur);cur=v;on(v)}});
@@ -1250,7 +1299,17 @@ route();
 
 
 const root=document.documentElement;
-$("theme").onclick=()=>{const d=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;root.dataset.theme=d?"light":"dark"};
+const flipTheme=()=>{const d=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;root.dataset.theme=d?"light":"dark"};
+$("theme").onclick=flipTheme;$("theme2").onclick=flipTheme;
+(function(){const pill=document.querySelector(".pill"),b=$("burger");
+const set=o=>{pill.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",o?"Close menu":"Open menu");if(o)moveInd()};
+b.addEventListener("click",e=>{e.stopPropagation();set(!pill.classList.contains("open"))});
+links.forEach(a=>a.addEventListener("click",()=>set(false)));
+document.addEventListener("click",e=>{if(!pill.contains(e.target))set(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
+addEventListener("hashchange",()=>set(false));
+addEventListener("resize",()=>{if(innerWidth>700)set(false)});
+})();
 $("copy").onclick=async()=>{const m=$("msg");try{await navigator.clipboard.writeText(EMAIL);m.textContent="Email copied: "+EMAIL}catch(e){m.textContent="Email me at "+EMAIL}};
 
 document.querySelectorAll(".jpf").forEach(b=>b.addEventListener("click",e=>{const r=b.getBoundingClientRect();openBrand(+b.dataset.brand,e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,b)}));
