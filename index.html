@@ -1678,7 +1678,7 @@ document.querySelectorAll(".jh").forEach(b=>b.addEventListener("click",()=>{cons
 /* resume download */
 let dl=null;
 (async()=>{try{if(window.claude&&claude.use)dl=await claude.use("downloads")}catch(e){}})();
-const RNAME="Ryo Tamada's Resume.pdf";
+const RNAME="Ryo_Tamada_Resume.pdf";
 function resumeBlob(){const bin=atob($("resume-data").textContent.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:"application/pdf"})}
 document.querySelectorAll("[data-resume]").forEach(b=>b.addEventListener("click",async()=>{
   const m=$("msg");
