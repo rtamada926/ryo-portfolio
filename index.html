@@ -912,6 +912,12 @@ dialog[open] .x{animation:xin .4s .22s cubic-bezier(.2,.8,.2,1) backwards}
 /* if the new MyGenMobile header file is missing, fall back to the earlier one */
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&/mygenmobile-hero\.jpg$/.test(t.getAttribute("src")||"")&&!t.dataset.fb){t.dataset.fb="1";t.src="promo/inline/5ae121fa39.jpg"}},true);
 </script>
+<style>
+/* Shin-Sen-Gumi tile and header: photos crossfade on their own */
+.fc .fi .fx,.case .chero .fx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease-in-out,transform .8s cubic-bezier(.2,.8,.2,1)}
+.fc .fi .fx.on,.case .chero .fx.on{opacity:1}
+.fc .fi .fx{object-position:50% 40%}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="rtmark" viewBox="4 20 220 138"><path d="M10 53H62C82 53 94 66 94 83C94 98 85 108 72 112L96 150H62L42 116H40V150H10ZM40 78V92H60C66 92 68 88 68 85C68 81 66 78 60 78Z" fill="var(--lr)" fill-rule="evenodd"/><path d="M166 138C200 146 186 116 212 106" fill="none" stroke="#5EA3A3" stroke-width="12" stroke-linecap="round"/><g fill="#5EA3A3"><path d="M116 59L122 27L154.0 59ZM194 59L188 27L156.0 59Z"/><rect x="110" y="53" width="90" height="30" rx="9"/><rect x="138" y="79" width="34" height="71"/></g><g fill="#0F1F2B"><circle cx="137" cy="68" r="4"/><circle cx="173" cy="68" r="4"/></g><path d="M114 60L98 54M114 68L98 68M114 76L98 82M196 60L212 54M196 68L212 68M196 76L212 82" fill="none" stroke="var(--lr)" stroke-width="3" stroke-linecap="round"/></symbol></svg>
@@ -1521,7 +1527,20 @@ function goTo(h){ret={page:curPage,y:scrollY};location.hash=h}
 function tHTML(o){
   const stats=o.st?'<span class="fstats">'+o.st.map(x=>'<i><b>'+x[0]+'</b><small>'+x[1]+'</small></i>').join("")+'</span>':"";
   const img=o.img,vid=o.vid;
-  return '<button type="button" class="fc'+(o.big?' big':'')+(o.slim?' big slim':'')+'" data-go="'+o.go+'"'+(o.id?' data-co="'+o.id+'"':'')+'><span class="fi"><img src="'+img+'" alt="" decoding="async"'+(o.pos?' style="object-position:'+o.pos+'"':'')+'>'+(vid?'<video muted loop playsinline preload="none" data-src="'+vid+'" aria-hidden="true"></video>':'')+'</span><span class="fb"><span class="ft">'+o.tag+'</span><span class="fn">'+o.t+'</span><span class="fs">'+o.s+'</span>'+stats+(o.r?'<span class="fr">'+o.r+'</span>':'')+'<span class="fcta">'+o.cta+' →</span></span></button>';
+  return '<button type="button" class="fc'+(o.big?' big':'')+(o.slim?' big slim':'')+'" data-go="'+o.go+'"'+(o.id?' data-co="'+o.id+'"':'')+'><span class="fi"><img src="'+img+'" alt="" decoding="async"'+(o.pos?' style="object-position:'+o.pos+'"':'')+'>'+(o.alts?o.alts.map(u=>'<img class="fx" src="'+u+'" alt="" aria-hidden="true" loading="lazy" decoding="async">').join(""):"")+(vid?'<video muted loop playsinline preload="none" data-src="'+vid+'" aria-hidden="true"></video>':'')+'</span><span class="fb"><span class="ft">'+o.tag+'</span><span class="fn">'+o.t+'</span><span class="fs">'+o.s+'</span>'+stats+(o.r?'<span class="fr">'+o.r+'</span>':'')+'<span class="fcta">'+o.cta+' →</span></span></button>';
+}
+function fxInit(root){
+  if(RM||!("IntersectionObserver" in window))return;
+  root.querySelectorAll(".fi,.chero").forEach(box=>{
+    const a=[...box.querySelectorAll(".fx")];if(a.length<2||box._fx)return;box._fx=1;
+    const st={};let i=-1,tm=null,t0=null;
+    const stop=()=>{clearInterval(tm);clearTimeout(t0);tm=null;ssgShow(a,-1,st);i=-1};
+    const step=()=>{if(!box.isConnected){stop();return}i=(i+1)%a.length;ssgShow(a,i,st)};
+    new IntersectionObserver(es=>es.forEach(en=>{
+      if(en.isIntersecting){if(tm)return;t0=setTimeout(step,1200);tm=setInterval(step,3400)}
+      else if(tm)stop();
+    }),{threshold:.4}).observe(box);
+  });
 }
 function tileVids(root){
   if(RM||innerWidth<=700||!("IntersectionObserver" in window))return;
@@ -1530,13 +1549,13 @@ function tileVids(root){
 }
 function renderWork(el,home){
   const prod=CASES.map(c=>tHTML({go:"work-"+c.s,tag:c.tag,t:c.t,s:c.s2,st:c.st,big:c.big,img:GM[c.c].im,cta:"View case study"})).join("");
-  const brand=COS.filter(c=>!(home&&c.s==="group-projects")).map(c=>tHTML({go:"work-"+c.s,id:c.s,tag:c.tag,t:c.t,s:c.ts,r:c.r,slim:c.slim,img:coImg(c),vid:c.slim?"":coVid(c),pos:(c.pi===2||c.pi===3)?"50% 35%":"",cta:"View work"})).join("");
+  const brand=COS.filter(c=>!(home&&c.s==="group-projects")).map(c=>tHTML({go:"work-"+c.s,id:c.s,tag:c.tag,t:c.t,s:c.ts,r:c.r,slim:c.slim,img:coImg(c),vid:c.slim?"":coVid(c),alts:c.pi===2?SSG:null,pos:(c.pi===2||c.pi===3)?"50% 35%":"",cta:"View work"})).join("");
   el.innerHTML='<div class="jump"><button type="button" data-j="prod">Product design</button><button type="button" data-j="brand">Brand &amp; creative</button><button type="button" data-j="photo">Photography &amp; video</button></div>'+
    '<div class="fh" data-id="prod"><h3>Product design</h3><p>Apps, portals, and websites I designed to simplify customer journeys at Gen Mobile.</p></div>'+
    '<div class="fgrid">'+prod+'</div>'+
    '<div class="fh" data-id="brand"><h3>Brand, content &amp; creative work</h3><p>Social, campaign, photography, and video work, organized by company.</p></div>'+
    '<div class="bgrid">'+brand+'</div>';
-  tileVids(el);
+  tileVids(el);fxInit(el);
 }
 renderWork($("hfeat"),1);renderWork($("wfeat"));
 document.addEventListener("click",e=>{
@@ -1566,7 +1585,7 @@ function galH(g,name){return '<div class="hsw"><button type="button" class="hn h
 document.addEventListener("click",e=>{const b=e.target.closest(".hn");if(!b)return;const s=b.parentElement.querySelector(".hs");s.scrollBy({left:(b.classList.contains("hp")?-1:1)*s.clientWidth*.8,behavior:RM?"auto":"smooth"})});
 const ul=a=>a&&a.length?'<ul class="csb">'+a.map(t=>"<li>"+t+"</li>").join("")+'</ul>':"";
 const paras=a=>a.map(t=>"<p>"+t+"</p>").join("");
-function heroHTML(img,vid,alt){return '<div class="chero"><img src="'+img+'" alt="'+esc(alt)+'" decoding="async" fetchpriority="high">'+(vid?'<video muted loop playsinline preload="none" data-src="'+vid+'" aria-hidden="true"></video>':'')+'</div>'}
+function heroHTML(img,vid,alt,alts){return '<div class="chero"><img src="'+img+'" alt="'+esc(alt)+'" decoding="async" fetchpriority="high">'+(alts?alts.map(u=>'<img class="fx" src="'+u+'" alt="" aria-hidden="true" loading="lazy" decoding="async">').join(""):"")+(vid?'<video muted loop playsinline preload="none" data-src="'+vid+'" aria-hidden="true"></video>':'')+'</div>'}
 function heroPlay(){if(RM)return;document.querySelectorAll("#casebody .chero video").forEach(v=>{v.src=v.dataset.src;const p=v.play();if(p&&p.then)p.then(()=>v.classList.add("on")).catch(()=>{})})}
 function crumb(){return '<a class="crumb" href="#work" data-ret="1">← Selected work</a>'}
 function renderCase(slug){
@@ -1601,10 +1620,10 @@ function renderCo(slug){
   const projs=items.map(k=>{const x=list[k];return '<section class="cproj" id="p'+k+'"><h2>'+x.t+'</h2>'+(x.hl?'<span class="chl">'+x.hl+'</span>':"")+(x.d?'<p>'+x.d+'</p>':"")+((x.did&&x.did.length)?'<h3>What I did</h3>'+ul(x.did):"")+((x.won&&x.won.length)?'<h3>Results</h3>'+ul(x.won):"")+((x.g&&x.g.length)?galH(x.g,x.t):"")+'</section>'}).join("");
   const fun=p.u==="photography"?'<section class="cproj"><h2>Just for fun</h2><p>Small shoots I’ve done for fun, not full projects.</p>'+galH(FUN,"Personal photography")+'</section>':"";
   const cta=slug==="gen-mobile-creative"?'<div class="ccta"><h2>Looking for my product design work?</h2><p>The same team, a different kind of problem: apps, portals, and websites.</p><div class="row">'+CASES.map(q=>'<a class="btn" href="#work-'+q.s+'"><b>'+q.t+' →</b><span>View case study</span></a>').join("")+'</div></div>':"";
-  $("casebody").innerHTML=crumb()+'<p class="ckick">'+c.tag+'</p><h1>'+c.t+'</h1><p class="cmeta">'+role+'</p><p class="clede">'+lede+'</p>'+heroHTML(coImg(c),coVid(c),c.t)+
+  $("casebody").innerHTML=crumb()+'<p class="ckick">'+c.tag+'</p><h1>'+c.t+'</h1><p class="cmeta">'+role+'</p><p class="clede">'+lede+'</p>'+heroHTML(coImg(c),coVid(c),c.t,c.pi===2?SSG:null)+
    '<div class="cbody cs"><section class="csec"><h2>What I did</h2>'+ul(did)+(c.pi!==0&&p.s?'<ul class="ctags">'+p.s.map(t=>"<li>"+t+"</li>").join("")+'</ul>':"")+'</section>'+projs+fun+cta+'</div>'+
    '<div class="cnext"><a href="#work-'+nx.s+'"><small>Next</small><b>'+nx.t+' →</b></a><a href="#work-mygenmobile"><small>Also see</small><b>Product design work →</b></a></div>';
-  document.title=c.t+" · Ryo Tamada";heroPlay();return true;
+  document.title=c.t+" · Ryo Tamada";heroPlay();fxInit($("casebody"));return true;
 }
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-sec]");if(!a)return;e.preventDefault();const t=$(a.dataset.sec);if(t)t.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})});
 
